@@ -1,0 +1,13 @@
+{
+  "name": "ansh-personal-assistant",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env dev.mjs",
+    "test": "node --test tests/service.test.mjs tests/assistant.test.mjs"
+  }
+}

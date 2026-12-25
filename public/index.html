@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ansh Personal Assistant</title><link rel="stylesheet" href="/ansh.css"></head>
+<body>
+<header class="header"><div class="brand"><span class="mark">A</span><span>Ansh <b>Personal Assistant</b></span></div><div class="header-note" id="model-status">Workspace</div></header>
+<div class="layout">
+<main class="main"><div class="tabs" role="tablist" aria-label="Workspace view"><button data-view="llm" role="tab" aria-selected="true">LLM</button><button data-view="dashboard" role="tab" aria-selected="false">Dashboard</button></div><div id="view"></div></main>
+<aside class="rail"><section><div class="rail-heading"><h2>Connectors</h2><button class="quiet" data-action="catalog">Manage</button></div><div id="connectors"></div></section><section><div class="rail-heading"><h2>Scheduled tasks</h2><button class="quiet" data-action="new-task">+ New</button></div><div id="tasks"></div></section></aside>
+</div>
+<dialog id="dialog"><div id="dialog-body"></div></dialog><div id="toast" role="status"></div>
+<script type="module" src="/ansh.js"></script></body></html>
