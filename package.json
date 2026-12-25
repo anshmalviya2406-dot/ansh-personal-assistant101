@@ -8,6 +8,6 @@
   },
   "scripts": {
     "start": "node --env-file-if-exists=.env dev.mjs",
-    "test": "node --test tests/service.test.mjs tests/assistant.test.mjs"
+    "test": "node --test tests/service.test.mjs tests/assistant.test.mjs tests/netlify.test.mjs"
   }
 }

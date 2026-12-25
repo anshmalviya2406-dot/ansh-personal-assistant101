@@ -6,6 +6,18 @@ A minimal, single-user workspace with two views. LLM provides conversational ans
 
 Use Node.js 24. Copy .env.example to .env and run npm start. Open http://localhost:3000. Without credentials, local search and the interface work, while persistent reports and schedules need Redis.
 
+## Netlify deployment
+
+1. In Netlify, add a project from the GitHub repository and select the main branch. The included netlify.toml sets the publish directory to public, the functions directory to netlify/functions, and Node.js 24. No build command is needed.
+2. In the project’s environment variables, add COMPOSIO_API_KEY, COMPOSIO_USER_ID, UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN and CRON_SECRET. Add AI_GATEWAY_API_KEY or OPENAI_API_KEY for model responses. Optional Composio auth configuration IDs and direct integrations are listed in .env.example.
+3. Set JARVIS_ORIGIN to the exact published HTTPS site address. This is the callback address used after connecting an app.
+4. The app has no built-in login. Establish and verify private access before connecting real accounts. JARVIS_PRIVATE_DEPLOYMENT=true acknowledges that requirement and does not itself make the site private.
+5. Publish a new deploy after setting the variables. Open Connectors → Manage to link accounts, then Dashboard → Refresh data.
+
+The published site runs scheduled-tick every five minutes. It starts a background function for syncing and due reports, allowing longer work than the 30-second scheduled-function limit. The schedule is in netlify.toml. Frequent runs consume Netlify credits and provider usage. Deploy Previews do not run schedules automatically. Check the Functions page and logs after publishing.
+
+Netlify reference: https://docs.netlify.com/build/functions/scheduled-functions/
+
 ## Vercel deployment
 
 1. Import this folder into Vercel using the Other framework preset and Node.js 24.
